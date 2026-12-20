@@ -1,0 +1,166 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Jastip Takjil Multi-Supplier</title>
+  <style>
+    :root {
+      --emerald: #065f46;
+      --emerald-dark: #064e3b;
+      --amber: #d97706;
+      --amber-soft: #fef3c7;
+      --cream: #faf8f5;
+      --card: #ffffff;
+      --ink: #111827;
+      --muted: #6b7280;
+      --border: #e5e7eb;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+      background: var(--cream);
+      color: var(--ink);
+    }
+    header {
+      background: linear-gradient(135deg, var(--emerald-dark), var(--emerald));
+      color: #fff;
+      padding: 16px 20px;
+      position: sticky;
+      top: 0;
+      z-index: 20;
+    }
+    .wrap { max-width: 1120px; margin: 0 auto; }
+    .top-bar { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; justify-content: space-between; }
+    .brand h1 { margin: 0; font-size: 1.25rem; }
+    .brand p { margin: 2px 0 0; font-size: .85rem; opacity: .9; }
+    .tabs { display: flex; gap: 8px; flex-wrap: wrap; }
+    .tab-btn {
+      border: 1px solid rgba(255,255,255,.3);
+      background: rgba(255,255,255,.12);
+      color: #fff;
+      padding: 8px 14px;
+      border-radius: 999px;
+      cursor: pointer;
+      font-weight: 600;
+      font-size: .9rem;
+    }
+    .tab-btn.active { background: var(--amber); border-color: var(--amber); color: #fff; }
+    main { padding: 20px; }
+    .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 14px; }
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 16px;
+      box-shadow: 0 1px 2px rgba(0,0,0,.04);
+    }
+    .row { display: flex; gap: 10px; flex-wrap: wrap; align-items: center; }
+    .between { display: flex; justify-content: space-between; align-items: center; gap: 10px; }
+    .muted { color: var(--muted); font-size: .9rem; }
+    .badge {
+      display: inline-block;
+      padding: 3px 9px;
+      border-radius: 999px;
+      font-size: .78rem;
+      font-weight: 600;
+      background: #ecfdf5;
+      color: var(--emerald);
+    }
+    .badge.amber { background: var(--amber-soft); color: #92400e; }
+    .btn {
+      border: 0;
+      border-radius: 10px;
+      padding: 9px 13px;
+      font-weight: 600;
+      cursor: pointer;
+      background: var(--emerald);
+      color: #fff;
+    }
+    .btn.amber { background: var(--amber); }
+    .btn.ghost { background: #f3f4f6; color: var(--ink); border: 1px solid var(--border); }
+    .btn.sm { padding: 6px 10px; font-size: .82rem; }
+    input, select, textarea {
+      width: 100%;
+      padding: 9px 11px;
+      border: 1px solid #d1d5db;
+      border-radius: 10px;
+      font: inherit;
+      background: #fff;
+    }
+    .layout-catalog { display: grid; grid-template-columns: 1fr 330px; gap: 18px; align-items: start; }
+    @media (max-width: 900px) { .layout-catalog { grid-template-columns: 1fr; } }
+    table { width: 100%; border-collapse: collapse; font-size: .9rem; }
+    th, td { text-align: left; padding: 8px 6px; border-bottom: 1px solid var(--border); vertical-align: top; }
+    .modal-backdrop {
+      position: fixed; inset: 0; background: rgba(0,0,0,.45);
+      display: none; align-items: center; justify-content: center; padding: 16px; z-index: 50;
+    }
+    .modal-backdrop.open { display: flex; }
+    .modal { background: #fff; border-radius: 16px; max-width: 520px; width: 100%; padding: 20px; max-height: 90vh; overflow: auto; }
+    .timeline { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; margin: 14px 0; }
+    .step { border: 1px solid var(--border); border-radius: 10px; padding: 8px; font-size: .82rem; text-align: center; background: #f9fafb; }
+    .step.done { border-color: var(--emerald); background: #ecfdf5; color: var(--emerald-dark); font-weight: 700; }
+    .subtabs { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 14px; }
+    .notice { background: #fffbeb; border: 1px solid #fde68a; color: #78350f; padding: 10px 12px; border-radius: 10px; font-size: .88rem; margin-bottom: 12px; }
+    .kpi { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 12px; margin-bottom: 14px; }
+    .kpi .val { font-size: 1.35rem; font-weight: 800; color: var(--emerald-dark); margin-top: 4px; }
+    .menu-head {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .menu-icon {
+      width: 44px;
+      height: 44px;
+      border-radius: 10px;
+      background: #ecfdf5;
+      border: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.5rem;
+      flex-shrink: 0;
+      overflow: hidden;
+    }
+    .menu-icon img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="wrap top-bar">
+      <div class="brand">
+        <h1>Jastip Takjil Multi-Supplier</h1>
+        <p>Katalog offers • Cek pesanan • Rekap & split war takjil</p>
+      </div>
+      <nav class="tabs" aria-label="Navigasi utama">
+        <button class="tab-btn active" data-tab="catalog">🛒 Katalog</button>
+        <button class="tab-btn" data-tab="track">📦 Cek Pesanan</button>
+        <button class="tab-btn" data-tab="admin">⚙️ Admin</button>
+      </nav>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <div id="storageNotice" class="notice" style="display:none;">
+      Penyimpanan browser dibatasi/terblokir. Data tetap bisa dicoba selama sesi ini, tetapi akan hilang saat refresh.
+    </div>
+
+    <section id="view-catalog"></section>
+    <section id="view-track" style="display:none;"></section>
+    <section id="view-admin" style="display:none;"></section>
+  </main>
+
+  <div id="modalBackdrop" class="modal-backdrop" role="dialog" aria-modal="true">
+    <div id="modalBox" class="modal"></div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
